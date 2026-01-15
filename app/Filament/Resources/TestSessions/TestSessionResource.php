@@ -2,17 +2,18 @@
 
 namespace App\Filament\Resources\TestSessions;
 
-use App\Filament\Resources\TestSessions\Pages\CreateTestSession;
+use BackedEnum;
+use Filament\Tables\Table;
+use App\Models\TestSession;
+use Filament\Schemas\Schema;
+use Filament\Resources\Resource;
+use Filament\Support\Icons\Heroicon;
 use App\Filament\Resources\TestSessions\Pages\EditTestSession;
+use App\Filament\Resources\TestSessions\Pages\ViewTestSession;
 use App\Filament\Resources\TestSessions\Pages\ListTestSessions;
+use App\Filament\Resources\TestSessions\Pages\CreateTestSession;
 use App\Filament\Resources\TestSessions\Schemas\TestSessionForm;
 use App\Filament\Resources\TestSessions\Tables\TestSessionsTable;
-use App\Models\TestSession;
-use BackedEnum;
-use Filament\Resources\Resource;
-use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Table;
 
 class TestSessionResource extends Resource
 {
@@ -45,6 +46,7 @@ class TestSessionResource extends Resource
             'index' => ListTestSessions::route('/'),
             'create' => CreateTestSession::route('/create'),
             'edit' => EditTestSession::route('/{record}/edit'),
+            'view' => ViewTestSession::route('/{record}'),
         ];
     }
 }

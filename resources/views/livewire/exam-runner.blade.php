@@ -1,32 +1,34 @@
-<div class="max-w-xl mx-auto p-6 bg-white mt-10 rounded shadow">
-
+<div class="max-w-2xl mx-auto p-6 bg-white mt-10 rounded-xl shadow-lg">
     @php $q = $questions[$currentIndex] ?? null; @endphp
 
-    @if($q)
-        <h2 class="text-lg font-bold mb-4">
-            Soal {{ $currentIndex+1 }} / {{ count($questions) }}
-        </h2>
+    @if ($q)
+        <!-- Progress Bar -->
+        <div class="mb-4">
+            <div class="bg-gray-200 rounded-full h-2">
+                <div class="bg-blue-600 h-2 rounded-full" style="width: {{ (($currentIndex+1)/count($questions))*100 }}%"></div>
+            </div>
+            <p class="text-right text-sm text-gray-500 mt-1">
+                Soal {{ $currentIndex + 1 }} / {{ count($questions) }}
+            </p>
+        </div>
 
-        <p class="mb-4">{{ $q->question_text }}</p>
+        <h2 class="text-xl font-bold mb-4">{{ $q->question_text }}</h2>
 
-        @foreach($q->options as $key => $opt)
-            <label class="block mb-2">
-                <input type="radio"
-                       wire:model="currentAnswer"
-                       value="{{ $key }}"
-                       class="mr-2">
-                {{ $opt }}
-            </label>
-        @endforeach
+        <div class="space-y-3">
+            @foreach ($q->options as $opt)
+                <label class="flex items-center bg-gray-100 p-3 rounded-lg hover:bg-blue-50 cursor-pointer transition">
+                    <input type="radio" wire:model="currentAnswer" value="{{ $opt }}" class="mr-3">
+                    <span>{{ $opt }}</span>
+                </label>
+            @endforeach
+        </div>
 
-        <button 
-          wire:click="submitAnswer"
-          class="mt-4 bg-green-500 text-white px-4 py-2 rounded">
-          Next
+        <button wire:click="submitAnswer"
+                class="mt-6 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg transition">
+            Next
         </button>
+
     @else
-        <h2 class="text-xl font-bold text-center">
-            Tes selesai 🎉
-        </h2>
+        <h2 class="text-2xl font-bold text-center">Tes selesai 🎉</h2>
     @endif
 </div>

@@ -25,6 +25,8 @@ return new class extends Migration
             $table->timestamp('finished_at')->nullable();
 
             $table->string('status')->default('pending');
+            $table->integer('score')->default(0);
+
             $table->timestamps();
         });
     }
